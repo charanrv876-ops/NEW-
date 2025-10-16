@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Socratic Dialogue Tutor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Socratic Tutor</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="helpBtn" class="btn btn-secondary">
+                        <i class="fas fa-question-circle"></i>
+                        Help
+                    </button>
+                    <button id="settingsBtn" class="btn btn-secondary">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topic Selection Phase -->
+            <div id="topicSelectionPhase" class="phase active">
+                <div class="phase-container">
+                    <div class="phase-header">
+                        <h2>Choose Your Learning Topic</h2>
+                        <p>Select a complex topic to explore through Socratic dialogue. The AI will guide you to discover answers through thoughtful questioning.</p>
+                    </div>
+                    
+                    <div class="topic-grid" id="topicGrid">
+                        <!-- Topics will be loaded dynamically -->
+                    </div>
+                    
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="topicSearch" placeholder="Search topics...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dialogue Phase -->
+            <div id="dialoguePhase" class="phase">
+                <div class="dialogue-container">
+                    <!-- Dialogue Header -->
+                    <div class="dialogue-header">
+                        <div class="topic-info">
+                            <h3 id="currentTopic">Topic</h3>
+                            <span class="difficulty-badge" id="difficultyBadge">Intermediate</span>
+                        </div>
+                        <div class="dialogue-controls">
+                            <button id="pauseBtn" class="btn btn-secondary">
+                                <i class="fas fa-pause"></i>
+                                Pause
+                            </button>
+                            <button id="endDialogueBtn" class="btn btn-danger">
+                                <i class="fas fa-stop"></i>
+                                End Dialogue
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reasoning Trace Panel -->
+                    <div class="reasoning-panel">
+                        <div class="panel-header">
+                            <h4><i class="fas fa-project-diagram"></i> Reasoning Trace</h4>
+                            <button id="toggleReasoning" class="btn btn-sm btn-secondary">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="panel-content" id="reasoningContent">
+                            <div class="trace-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Exchanges</span>
+                                    <span class="stat-value" id="exchangeCount">0</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Fallacies</span>
+                                    <span class="stat-value" id="fallacyCount">0</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Assumptions</span>
+                                    <span class="stat-value" id="assumptionCount">0</span>
+                                </div>
+                            </div>
+                            <div class="intervention-points" id="interventionPoints">
+                                <!-- Intervention points will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dialogue Area -->
+                    <div class="dialogue-area">
+                        <div class="messages-container" id="messagesContainer">
+                            <!-- Messages will be added here -->
+                        </div>
+                        
+                        <!-- Input Area -->
+                        <div class="input-area">
+                            <div class="input-container">
+                                <textarea 
+                                    id="studentInput" 
+                                    placeholder="Share your thoughts on the question above..."
+                                    rows="3"
+                                ></textarea>
+                                <button id="sendBtn" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="input-hints">
+                                <span class="hint">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Be specific and explain your reasoning
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Phase -->
+            <div id="feedbackPhase" class="phase">
+                <div class="feedback-container">
+                    <div class="feedback-header">
+                        <h2>Dialogue Complete!</h2>
+                        <p>Here's your personalized feedback and areas for improvement.</p>
+                    </div>
+                    
+                    <div class="feedback-content">
+                        <!-- Summary Section -->
+                        <div class="feedback-section">
+                            <h3><i class="fas fa-chart-line"></i> Session Summary</h3>
+                            <div class="summary-stats" id="summaryStats">
+                                <!-- Summary stats will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Strengths Section -->
+                        <div class="feedback-section">
+                            <h3><i class="fas fa-star"></i> Your Strengths</h3>
+                            <ul class="strengths-list" id="strengthsList">
+                                <!-- Strengths will be loaded here -->
+                            </ul>
+                        </div>
+
+                        <!-- Areas for Improvement -->
+                        <div class="feedback-section">
+                            <h3><i class="fas fa-target"></i> Areas for Improvement</h3>
+                            <ul class="improvements-list" id="improvementsList">
+                                <!-- Improvements will be loaded here -->
+                            </ul>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="feedback-section">
+                            <h3><i class="fas fa-lightbulb"></i> Recommendations</h3>
+                            <ul class="recommendations-list" id="recommendationsList">
+                                <!-- Recommendations will be loaded here -->
+                            </ul>
+                        </div>
+
+                        <!-- Next Steps -->
+                        <div class="feedback-section">
+                            <h3><i class="fas fa-arrow-right"></i> Next Steps</h3>
+                            <ul class="next-steps-list" id="nextStepsList">
+                                <!-- Next steps will be loaded here -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feedback-actions">
+                        <button id="newDialogueBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Start New Dialogue
+                        </button>
+                        <button id="downloadFeedbackBtn" class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Download Feedback
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loading-spinner">
+                <i class="fas fa-brain fa-spin"></i>
+                <p>AI is thinking...</p>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>How to Use the Socratic Tutor</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-section">
+                        <h4>What is Socratic Dialogue?</h4>
+                        <p>The Socratic method is a form of inquiry that uses questions to guide students to discover answers through their own reasoning. Instead of providing direct answers, the AI will ask probing questions to help you think more deeply.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4>How to Engage</h4>
+                        <ul>
+                            <li>Share your honest thoughts and initial understanding</li>
+                            <li>Explain your reasoning step by step</li>
+                            <li>Be open to having your assumptions challenged</li>
+                            <li>Ask questions when you're uncertain</li>
+                        </ul>
+                    </div>
+                    <div class="help-section">
+                        <h4>Understanding the Reasoning Trace</h4>
+                        <p>The reasoning trace shows your argument structure, identifies logical fallacies, and highlights areas where deeper thinking might be helpful.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
