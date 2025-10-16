@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socratic Dialogue Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Socratic Dialogue Tutor</h1>
+      <div class="topic-form">
+        <input id="topicInput" placeholder="Topic (e.g., What is justice?)" />
+        <input id="nameInput" placeholder="Your name (optional)" />
+        <button id="startBtn">Start</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="chat">
+        <div id="chatWindow" class="chat-window"></div>
+        <div class="composer">
+          <textarea id="utterance" placeholder="Type your reply..." rows="3"></textarea>
+          <button id="sendBtn">Send</button>
+        </div>
+      </section>
+
+      <aside class="trace">
+        <h2>Reasoning Trace</h2>
+        <div id="trace"></div>
+        <h3>Detected Fallacies</h3>
+        <ul id="fallacies"></ul>
+        <div class="summary">
+          <button id="summaryBtn">Summarize Dialogue</button>
+          <div id="summary"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Built for guided discovery, not direct answers.</span>
+    </footer>
+  </div>
+  <script src="/main.js"></script>
+</body>
+</html>
