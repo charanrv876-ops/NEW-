@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socratic Dialogue Tutor - AI-Powered Critical Thinking</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 25Q20 20 25 25" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <circle cx="15" cy="15" r="2" fill="currentColor"/>
+                    <circle cx="25" cy="15" r="2" fill="currentColor"/>
+                </svg>
+                <h1>Socratic Dialogue Tutor</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn" onclick="showTopics()">Topics</button>
+                <button class="nav-btn" onclick="showAbout()">About</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="container">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Master Critical Thinking Through Socratic Dialogue</h2>
+                    <p class="welcome-subtitle">
+                        Engage with an AI tutor that guides you to discover answers through questioning.
+                        No answers given—only deeper understanding through guided discovery.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Probing Questions</h3>
+                            <p>Challenge your assumptions and expose contradictions in your reasoning</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🧠</div>
+                            <h3>Reasoning Analysis</h3>
+                            <p>Real-time mapping of your argument structure and logical patterns</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Detailed Feedback</h3>
+                            <p>Comprehensive summary of your reasoning evolution and growth areas</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-large" onclick="loadTopics()">
+                        Begin Your Dialogue
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic Selection Screen -->
+        <section id="topic-screen" class="screen">
+            <div class="container">
+                <div class="screen-header">
+                    <h2>Choose Your Topic</h2>
+                    <p>Select a complex, open-ended question to explore</p>
+                </div>
+                
+                <div id="topics-grid" class="topics-grid">
+                    <!-- Topics will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dialogue Screen -->
+        <section id="dialogue-screen" class="screen">
+            <div class="container">
+                <div class="dialogue-container">
+                    <!-- Sidebar -->
+                    <aside class="sidebar">
+                        <div class="sidebar-section">
+                            <h3 class="sidebar-title">Current Topic</h3>
+                            <div id="current-topic" class="current-topic-card">
+                                <h4 id="topic-title">Topic Title</h4>
+                                <p id="topic-description">Topic description</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h3 class="sidebar-title">Progress</h3>
+                            <div class="progress-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Turns</span>
+                                    <span class="stat-value" id="turn-count">0</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Depth</span>
+                                    <span class="stat-value" id="depth-level">—</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Assumptions</span>
+                                    <span class="stat-value" id="assumptions-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <button class="btn-secondary btn-block" onclick="endDialogue()">
+                                End Dialogue & Get Feedback
+                            </button>
+                            <button class="btn-ghost btn-block" onclick="newDialogue()">
+                                Start New Topic
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Chat Area -->
+                    <div class="chat-area">
+                        <div id="chat-messages" class="chat-messages">
+                            <!-- Messages will be added dynamically -->
+                        </div>
+
+                        <div class="chat-input-container">
+                            <div class="input-wrapper">
+                                <textarea 
+                                    id="message-input" 
+                                    class="message-input" 
+                                    placeholder="Share your thoughts..."
+                                    rows="3"
+                                ></textarea>
+                                <button id="send-btn" class="btn-send" onclick="sendMessage()">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 8L11 13" 
+                                              stroke="currentColor" stroke-width="2" 
+                                              stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Send
+                                </button>
+                            </div>
+                            <div class="input-hints">
+                                <span class="hint">💡 Take your time to think deeply</span>
+                                <span class="hint">Press Ctrl+Enter to send</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Screen -->
+        <section id="summary-screen" class="screen">
+            <div class="container">
+                <div class="summary-container">
+                    <div class="summary-header">
+                        <h2>Your Dialogue Summary</h2>
+                        <p>Here's how your reasoning evolved during this session</p>
+                    </div>
+
+                    <div id="summary-content" class="summary-content">
+                        <!-- Summary will be loaded dynamically -->
+                    </div>
+
+                    <div class="summary-actions">
+                        <button class="btn-primary" onclick="newDialogue()">
+                            Start New Dialogue
+                        </button>
+                        <button class="btn-secondary" onclick="downloadSummary()">
+                            Download Summary
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Modal -->
+        <div id="about-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>About Socratic Dialogue Tutor</h2>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h3>The Socratic Method</h3>
+                    <p>
+                        This AI tutor uses the Socratic method—a form of cooperative argumentative dialogue 
+                        where questions stimulate critical thinking and illuminate ideas. The tutor never 
+                        provides direct answers but guides you to discover understanding through inquiry.
+                    </p>
+                    
+                    <h3>How It Works</h3>
+                    <ul>
+                        <li><strong>Reasoning Trace:</strong> Maps your argument structure in real-time</li>
+                        <li><strong>Fallacy Detection:</strong> Identifies logical errors to strengthen your thinking</li>
+                        <li><strong>Context-Aware Questions:</strong> Generates probing questions specific to your statements</li>
+                        <li><strong>Comprehensive Feedback:</strong> Summarizes your reasoning evolution</li>
+                    </ul>
+
+                    <h3>Best Practices</h3>
+                    <ul>
+                        <li>Think deeply before responding</li>
+                        <li>Be honest about your reasoning</li>
+                        <li>Don't be afraid to change your mind</li>
+                        <li>Embrace contradictions as learning opportunities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Thinking...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
