@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Socratic Dialogue Tutor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Socratic Dialogue Tutor</h1>
+        <div class="topic">
+          <label for="topic">Topic</label>
+          <input id="topic" placeholder="What is justice?" />
+          <button id="newSession">New Session</button>
+        </div>
+      </header>
+      <main>
+        <section class="chat">
+          <div id="messages" class="messages"></div>
+          <div class="input">
+            <textarea id="input" rows="3" placeholder="Share your view..."></textarea>
+            <button id="send">Ask Tutor</button>
+          </div>
+        </section>
+        <aside class="trace">
+          <h3>Reasoning Trace</h3>
+          <div id="trace"></div>
+        </aside>
+      </main>
+      <footer>
+        <button id="summarize">Summarize Dialogue</button>
+        <div id="summary" class="summary"></div>
+      </footer>
+    </div>
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
